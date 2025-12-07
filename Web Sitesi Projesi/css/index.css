@@ -1,0 +1,471 @@
+/* Ensure image and caption have same width in feature_2 */
+.feature_2r2lb, .feature_2r1, .feature_2l .grid, .feature_2r2l1 .grid {
+  width: 180px !important;
+  text-align: center;
+  margin: 0 auto;
+}
+/* Make feature_2 images side by side */
+.feature_2l .grid,
+.feature_2r2l1 .grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 180px;
+}
+/* Make all feature_2 images the same size */
+.feature-img-small {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+/* Center footer content: keeps footer blocks centered with equal spacing (only main footer) */
+#footer .container > .row > .footer_1 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Make each footer column shrink to content and center its text (only main footer) */
+#footer .footer_1 > div {
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* Small responsive tweak: stack footer columns on narrow screens (only main footer) */
+@media (max-width: 768px) {
+  #footer .footer_1 {
+    justify-content: center;
+  }
+  #footer .footer_1 > div {
+    width: 100% !important;
+  }
+}
+
+/* Center the columns inside the shipping block (index.html) */
+#shipping .container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#shipping .container > [class*="col-"] {
+  /* allow columns to keep their bootstrap widths but center visually */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  #shipping .container {
+    display: block;
+  }
+  #shipping .container > [class*="col-"] {
+    width: 100% !important;
+    margin-bottom: 15px;
+  }
+}
+/*
+Template Name: Cosmetic
+File: Layout CSS
+Author: TemplatesOnWeb
+Author URI: https://www.templateonweb.com/
+Licence: <a href="https://www.templateonweb.com/license">Website Template Licence</a>
+*/
+/*********************center_home****************/
+.fade-carousel {
+    position: relative;
+    min-height: 600px;
+}
+.fade-carousel .carousel-inner .item {
+    min-height: 600px;
+}
+.fade-carousel .carousel-indicators > li {
+    margin: 0 4px;
+    opacity: .8;
+}
+.fade-carousel .carousel-indicators > li.active {
+  opacity: 1;
+}
+
+/********************************/
+/*          Hero Headers        */
+/********************************/
+.hero {
+position: absolute;
+width:40%;
+top: 70%;
+left:50%;
+z-index: 2;
+text-transform:capitalize;
+text-shadow: 1px 1px 0 rgba(0,0,0,.75);
+-webkit-transform: translate3d(-50%,-50%,0);
+-moz-transform: translate3d(-50%,-50%,0);
+-ms-transform: translate3d(-50%,-50%,0);
+-o-transform: translate3d(-50%,-50%,0);
+transform: translate3d(-50%,-50%,0);
+text-align:center;
+}
+
+
+.fade-carousel .carousel-inner .item .hero {
+opacity: 0;
+-webkit-transition: 2s all ease-in-out .1s;
+-moz-transition: 2s all ease-in-out .1s; 
+-ms-transition: 2s all ease-in-out .1s; 
+-o-transition: 2s all ease-in-out .1s; 
+transition: 2s all ease-in-out .1s; 
+}
+.fade-carousel .carousel-inner .item.active .hero {
+opacity: 1;
+-webkit-transition: 2s all ease-in-out .1s;
+-moz-transition: 2s all ease-in-out .1s; 
+-ms-transition: 2s all ease-in-out .1s; 
+-o-transition: 2s all ease-in-out .1s; 
+transition: 2s all ease-in-out .1s;    
+}
+
+/********************************/
+/*            Overlay           */
+/********************************/
+.overlay {
+position: absolute;
+width: 100%;
+height: 100%;
+z-index: 2;
+opacity: 1;
+background:#97303073;
+}
+
+/********************************/
+/*          Custom Buttons      */
+/********************************/
+
+/********************************/
+/*       Slides backgrounds     */
+/********************************/
+.fade-carousel .slides .slide-1, 
+.fade-carousel .slides .slide-2,
+.fade-carousel .slides .slide-3 {
+  min-height: 600px;
+  background-repeat: no-repeat;
+  background-position:center;
+}
+.fade-carousel .slides .slide-1 {
+ background-image: url(../img/image3.webp);
+}
+.fade-carousel .slides .slide-2 {
+  background-image: url(../img/image4.webp);
+}
+.fade-carousel .slides .slide-3 {
+  background-image: url(../img/image5.webp);
+}
+#center .carousel-indicators{
+  bottom:0;
+  left:50%;
+  }
+.fade-carousel .carousel-indicators > li{
+background: #fff;
+border-color: #fff;
+width:18px;
+height:18px;
+  }
+.fade-carousel .carousel-indicators > li.active{
+width:18px;
+height:18px;
+background:#C9A654;
+border-color:#C9A654;
+  }
+/*********************center_home_end****************/
+
+/*********************list****************/
+#list{
+padding-top:40px;
+padding-bottom:40px; 
+ }
+#feature{
+padding-top:25px;
+padding-bottom:40px;
+background:#fff9ed;
+ }
+.feature_2r2l{
+position:relative; 
+ }
+.feature_2r2l2{
+position:absolute;
+width:100%;
+top:0;
+padding:10px; 
+ }
+.feature_2r2l2 h6 a{
+background:#C9A654;
+display:inline-block;
+width:50px;
+height:50px;
+line-height:50px;
+color:#fff;
+text-align:center;
+border-radius:50%;
+ }
+.feature_2r2l3{
+position:absolute;
+width:100%;
+bottom:0;
+text-align:right;
+display:none;
+ }
+.feature_2r2l3 ul li a{
+background:#d77777;
+display:inline-block;
+width:40px;
+height:40px;
+line-height:40px;
+color:#fff;
+text-align:center;
+margin-bottom:1px;
+ }
+.feature_2r2l3 ul li a:hover{
+background:#C9A654;
+ }
+.feature_2r2l:hover .feature_2r2l3{
+display:block;
+ }
+.feature_2r2lb span{
+display:inline-block;
+margin-top:15px; 
+ }
+.feature_2r2{
+margin-top:30px; 
+ }
+.feature_3{
+margin-top:30px; 
+ }
+.feature_3l1{
+margin-top:30px; 
+ }
+.feature_3r1{
+margin-top:30px;  
+ }
+/*********************list_end****************/
+
+/*********************prod_h****************/
+#prod_h{
+padding-top:25px;
+padding-bottom:40px; 
+ }
+#blog_h{
+padding-top:25px;
+padding-bottom:40px;
+background:#fff9ed; 
+ }
+.blog_home_1i1{
+background:#fff;
+padding:15px; 
+ }
+.blog_home_1i1 h5 {
+font-size: 22px;
+letter-spacing: 0.5px;
+}
+.blog_home_1i1 h6 {
+    font-size: 13px;
+}
+.blog_home_1i1 h6 .span_1 {
+margin-right: 5px;
+}
+.blog_home_1i1 h6 .span_2 {
+margin-right: 5px;
+margin-left: 20px;
+}
+.blog_home_1i1 ul li a {
+background:#C9A654;
+}
+/*********************prod_h_end****************/
+
+/*********************shipping****************/
+#shipping {
+  padding-top:60px;
+  padding-bottom: 50px;
+  background:#f9f3e6;
+}
+.shipping_1i span i{
+font-size:50px;
+float:left;
+margin-right:20px;
+color:#C9A654;
+ }
+/* Yorum kartları – modern yeşil tema */
+#comment {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* 1. ve 3. kart için (daha açık yeşil) */
+.comment_1{
+  background:#3E7C59;           /* ana yeşil */
+  border-radius:12px;
+  padding:24px; 
+  box-shadow:0 12px 30px rgba(0,0,0,0.06);
+}
+
+.comment_1 p{
+  padding:0;
+  margin:0;
+  color:#F5F7F6;
+}
+
+.comment_1 h3{
+  padding:0;
+  margin:0;
+  color:#FFFFFF;
+  padding-top:18px;
+  font-size:22px;
+  font-weight:700;
+}
+
+/* 2. ve 4. kart için (bir tık koyu yeşil) */
+.comment_3{
+  background-color:#0f3722;     /* koyu yeşil */
+  border-radius:12px;
+  padding:24px; 
+  margin-top:50px;              /* stagger görünümü seviyorsan kalsın */
+  box-shadow:0 12px 30px rgba(0,0,0,0.06);
+}
+
+.comment_3 p{
+  padding:0;
+  margin:0;
+  color:#E4EFEA;
+}
+
+.comment_3 h3{
+  padding:0;
+  margin:0;
+  color:#FFFFFF;
+  padding-top:18px;
+  font-size:22px;
+  font-weight:700;
+}
+
+.resources {
+padding-top:40px; 
+}
+.resources h3{
+padding:0;
+margin:0; 
+font-size:25px;
+}
+.resources h4{
+padding:0;
+margin:0; 
+color: #767676;
+padding-top:15px;
+}
+
+/*********************shipping_end****************/
+
+
+@media screen and (max-width : 767px){
+.hero {
+width: 100%;
+left:50%;
+text-align:center;
+top: 48%;
+}
+.hero p{
+text-align:left;
+}
+.hero h1{
+font-size:40px; 
+ }
+.hero br{
+display:none;
+ }
+#center .carousel-indicators {
+left: 50%;
+}
+#comment{
+text-align:center;  
+  }
+.comment_3{
+margin-top:10px; 
+margin-bottom:10px;
+ }
+.list_1i {
+margin-top:10px; 
+ }
+#feature{
+text-align:center;  
+ }
+.feature_2r1 {
+margin-top:15px; 
+ }
+.feature_2r2l2 {
+text-align:left; 
+ }
+.feature_2r2lb {
+margin-bottom:10px; 
+ }
+.feature_3ri {
+margin-top:10px; 
+ }
+#prod_h{
+text-align:center;  
+ }
+#blog_h{
+text-align:center;  
+ }
+.blog_home_1i1 h6 .span_2{
+margin-left:10px; 
+ }
+.blog_home_1i {
+margin-bottom:10px; 
+ }
+.resources {
+padding-top: 10px;
+}
+.shipping_1i span i{
+float:none;
+margin-right:0;
+margin-bottom:10px; 
+ }
+.shipping_1i {
+margin-top:10px;
+text-align:center; 
+ }
+ 
+.blog_home_1i1 p{
+text-align:left; 
+ }
+.comment_text p{
+text-align:left;  
+ }
+}
+
+@media (min-width:768px) and (max-width:991px) {
+.hero {
+width: 60%;
+}
+.hero h1{
+font-size:40px; 
+ }
+.blog_home_1i1 ul li{
+margin-bottom:5px; 
+ }
+.footer_1i1 ul li{
+margin-bottom:5px; 
+ }
+ }
+@media (min-width:992px) and (max-width:1200px) {
+.hero h1{
+font-size:40px; 
+ }
+  }
+@media (min-width:1201px) and (max-width:1240px) {
+
+ }

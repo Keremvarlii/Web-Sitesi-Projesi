@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kozmet</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/global.css" rel="stylesheet">
+    <link href="css/index.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Jost&display=swap" rel="stylesheet">
+    <script src="js/jquery-2.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+
+    <!-- Ödeme modalı ve başarı mesajı için sayfaya özel stil -->
+    <style>
+      /* ÖDEME MODALI – YEŞİL TEMA */
+      .payment-modal {
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .payment-modal .modal-header {
+        background: #3E7C59; /* koyu yeşil */
+        color: #fff;
+        border-bottom: none;
+      }
+
+      .payment-modal .modal-title {
+        font-weight: 600;
+      }
+
+      .payment-modal .modal-body {
+        background: #F5F5F2;
+        padding: 20px 22px;
+      }
+
+      .payment-modal label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1F3D35;
+      }
+
+      .payment-modal .form-control {
+        border-radius: 8px;
+        border: 1px solid #C8DCD3;
+        box-shadow: none;
+      }
+
+      .payment-modal .form-control:focus {
+        border-color: #3E7C59;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(62,124,89,0.15);
+      }
+
+      .payment-modal .modal-footer {
+        background: #F5F5F2;
+        border-top: none;
+      }
+
+      .payment-modal .btn-confirm-payment {
+        background: #3E7C59;
+        border-color: #3E7C59;
+        border-radius: 999px;
+        padding: 8px 22px;
+        color: #fff;
+      }
+
+      .payment-modal .btn-confirm-payment:hover {
+        background: #1F3D35;
+        border-color: #1F3D35;
+        color: #fff;
+      }
+
+      /* BAŞARI MESAJI – YEŞİL TOAST */
+      #paymentSuccess {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #3E7C59;
+        color: #fff;
+        padding: 14px 22px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        font-size: 16px;
+        font-weight: 500;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+        z-index: 9999;
+      }
+
+      #paymentSuccess.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+	  /* MODAL ORTA KONUM VE YENİ TASARIM */
+.payment-modal-new {
+  margin-top: 60px !important;
+}
+
+.payment-modal-content {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3e5f5;
+  border: 3px solid #ba68c8;
+  box-shadow: 0 0 25px rgba(186, 104, 200, 0.6);
+}
+
+.payment-modal-header {
+  background: #ba68c8;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+.payment-modal-header h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.payment-modal-body {
+  padding: 25px 28px;
+  font-size: 16px;
+}
+
+.payment-modal-body label {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #6a1b9a;
+}
+
+.payment-modal-body .form-control {
+  border-radius: 10px;
+  border: 2px solid #ce93d8;
+  height: 45px;
+}
+
+.payment-modal-body .form-control:focus {
+  border-color: #ab47bc;
+  box-shadow: 0 0 5px rgba(171, 71, 188, 0.5);
+}
+
+.payment-modal-footer {
+  background: #f3e5f5;
+  padding: 18px;
+  text-align: right;
+  border-top: 2px solid #e1bee7;
+}
+
+.cancel-btn {
+  background: #d1c4e9;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+.pay-btn {
+  background: #8e24aa;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.pay-btn:hover {
+  background: #6a1b9a;
+}
+
+/* BAŞARI MESAJI */
+#paymentSuccess {
+  position: fixed;
+  top: 50px;
+  right: 50%;
+  transform: translateX(50%);
+  background: #233a21;
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s ease;
+  z-index: 9999;
+}
+
+#paymentSuccess.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+    </style>
+  </head>
+<body>
+
+<section id="top">
+ <div class="container">
+  <div class="row">
+   <div class="top_1 clearfix">
+    <div class="col-sm-8">
+     <div class="top_1l clearfix">
+      <h6><i class="fa fa-envelope-o"></i> E-Posta: keremvarli1@gmail.com</h6>
+      <h6><i class="fa fa-phone"></i> İletişim: +90 537 835 2030</h6>
+     </div>
+    </div>
+    <div class="col-sm-4">
+     <div class="top_1r text-right clearfix">
+      <ul class="social-network social-circle mgt">
+        <li><a href="#" class="icoRss" title="Rss"><i class="fa fa-rss"></i></a></li>
+        <li><a href="#" class="icoFacebook" title="Facebook"><i class="fa fa-facebook"></i></a></li>
+        <li><a href="#" class="icoTwitter" title="Twitter"><i class="fa fa-twitter"></i></a></li>
+        <li><a href="#" class="icoGoogle" title="Google +"><i class="fa fa-google-plus"></i></a></li>
+        <li><a href="#" class="icoLinkedin" title="Linkedin"><i class="fa fa-linkedin"></i></a></li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="head_top">
+ <div class="container">
+  <div class="row">
+   <div class="head_top_1 clearfix">
+    <div class="col-sm-3">
+     <div class="head_top_1l clearfix">
+       <h3 class="mgt"><a href="index.html"><i class="fa fa-female col_1"></i> Kozmet</a></h3>
+     </div>
+    </div>
+    <div class="col-sm-6">
+     <div class="head_top_1m text-center clearfix">
+     <select class="form-control form_1">
+         <option>Kategoriler</option>
+         <option>Manikür</option>
+         <option>Pedikür</option>
+         <option>Cilt Bakımı</option>
+       </select>
+      <div class="input-group">
+          <input type="text" class="form-control form_2" placeholder="Aradığınız ürün veya kategoriyi yazınız.">
+          <span class="input-group-btn">
+            <button class="btn btn-primary" type="button">
+              <i class="fa fa-search"></i></button>
+          </span>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="header" class="clearfix cd-secondary-nav">
+  <nav class="navbar nav_t">
+    <div class="container">
+        <div class="navbar-header page-scroll">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html"><i class="fa fa-female col_1"></i> Kozmet </a>
+      </div>
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav">
+        <li class="dropdown">
+            <a class="m_tag1" href="#" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-bars"></i> Kategoriler <i class="fa fa-caret-down"></i></a>
+            <ul class="dropdown-menu drop_2" role="menu">
+            <li><a href="#">Manikür</a></li>
+            <li><a href="#">Pedikür</a></li>
+            <li><a href="#">Cilt Bakımı</a></li>
+            </ul>
+                  </li>
+        <li><a class="m_tag" href="index.html">Ana Sayfa</a></li>
+        <li><a class="m_tag" href="about.html">Hakkımızda</a></li>
+        <li><a class="m_tag" href="shop.html">Ürünlerimiz</a></li>
+        <li><a class="m_tag" href="blog.html">Duyurular</a></li>
+        <li><a class="m_tag active_tab" href="checkout.html">Sipariş</a></li>
+        <li><a class="m_tag" href="contact.html">İletişim</a></li>
+        <li><a class="m_tag" href="cart.html">Sepet</a></li>
+      </ul>
+          
+      </div>
+    </div>
+  </nav>
+  
+  </section>
+  
+<section id="center" class="center_o clearfix"> 
+  <div class="clearfix center_om clearfix">
+   <div class="container">
+   <div class="row">
+    <div class="center_o1 text-center clearfix">
+     <div class="col-sm-12">
+      <h2 class="mgt col_1"> Sipariş</h2>
+      <h5 class="col_3"><a class="col" href="index.html">Ana Sayfa</a> / Sipariş </h5>
+     </div>
+    </div>
+   </div>
+  </div>
+  </div>
+</section>
+<br>
+
+<section id="checkout" class="clearfix">
+    <div class="container">
+        <div class="row">
+            <div class="checkout_1 clearfix">
+
+                <!-- SOL FORM -->
+                <div class="col-sm-8">
+                    <div class="checkout_1l clearfix">
+                        <h3 class="mgt">Sipariş Bilgileri</h3>
+                        <p>Lütfen her kutucuğu doldurunuz.</p>
+                    </div><br>
+
+                    <div class="checkout_1l1 clearfix">
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">İsim <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Soyisim <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                    </div>
+
+                    <div class="checkout_1l1 clearfix">
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">E-Posta <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Telefon <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                    </div>
+
+                    <div class="checkout_1l1 clearfix">
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Adres Başlığı <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Açık Adres <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                    </div>
+
+                    <div class="checkout_1l1 clearfix">
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Posta Kodu <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                        <div class="col-sm-6 space_left">
+                            <h5 class="col_black">Ülke/Şehir <span>*</span></h5>
+                            <input class="form-control" type="text">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SAĞ KART ÖZETİ -->
+                <div class="col-sm-4">
+                    <div class="checkout_1r clearfix">
+
+                        <h5 class="col_black">Ara Toplam
+                            <span class="pull-right">₺ 230.00</span>
+                        </h5>
+
+                        <h5 class="col_black">Kargo Ücreti
+                            <span class="pull-right">₺ 20.00</span>
+                        </h5>
+
+                        <hr class="hr_2">
+
+                        <h5 class="col_black">Toplam
+                            <span class="pull-right">₺ 250.00</span>
+                        </h5>
+
+                        <br>
+
+                        <h4>Ödeme Yöntemi</h4>
+                        <p><input type="radio"> Kredi/Banka Kartı</p>
+
+                        <br>
+
+                        <h6 class="mgt">
+                            <a class="button_1 mgt" href="#" data-toggle="modal" data-target="#paymentModal">
+                                Ödemeye Geç
+                            </a>
+                        </h6>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<br>
+
+<br>
+
+<section id="shipping">
+ <div class="container">
+  <div class="col-sm-4">
+   <div class="footer_1i1 clearfix">
+    <h5 class="mgt">HAKKIMIZDA</h5>
+    <h6><i class="fa fa-map-marker col_1"></i> Adres: Kabaoğlu, Kocaeli</h6>
+    <h6><i class="fa fa-phone col_1"></i> Telefon: +90 537 835 2030</h6>
+    <h6><i class="fa fa-envelope-o col_1"></i>  E-Posta: keremvarli1@gmail.com</h6>
+    
+   </div>
+  </div>
+  <div class="col-sm-2">
+   <div class="footer_1i1 clearfix">
+    <h5 class="mgt">MÜŞTERİ İLİŞKİLERİ</h5>
+    <h6 class="col-xs-6 col-sm-12 space_left"><a href="about.html">SSS</a></h6>
+    <h6 class="col-xs-6 col-sm-12 space_left"><a href="checkout.html">Ödeme</a></h6>
+    <h6 class="col-xs-6 col-sm-12 space_left"><a href="contact.html">İletişim</a></h6>
+   </div>
+  </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="footer_b">
+ <div class="container">
+  <div class="row">
+   <div class="footer_b1 text-center clearfix">
+     <div class="col-sm-12">
+       <p class="mgt">© 2004 Kozmet. Bütün Hakları Saklıdır. | Design by Kerem V.</p>
+     </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ÖDEME MODALI -->
+<div class="modal fade" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel">
+  <div class="modal-dialog modal-md" role="document">
+    <div class="modal-content payment-modal">
+      
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h4 class="modal-title" id="paymentModalLabel">Kredi Kartı ile Ödeme</h4>
+      </div>
+
+      <div class="modal-body">
+        <form>
+
+          <div class="form-group">
+            <label>Kart Üzerindeki İsim</label>
+            <input type="text" class="form-control" placeholder="Ad Soyad">
+          </div>
+
+          <div class="form-group">
+            <label>Kart Numarası</label>
+            <input type="text" class="form-control" placeholder="**** **** **** ****">
+          </div>
+
+          <div class="row">
+            <div class="col-xs-6">
+              <div class="form-group">
+                <label>Son Kullanma Tarihi</label>
+                <input type="text" class="form-control" placeholder="AA/YY">
+              </div>
+            </div>
+            <div class="col-xs-6">
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" class="form-control" placeholder="***">
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Vazgeç</button>
+        <button type="button" class="btn btn-confirm-payment">Ödemeyi Tamamla</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ÖDEME BAŞARI MESAJI -->
+<div id="paymentSuccess">
+  Ödeme başarıyla tamamlandı! 🎉
+</div>
+
+<script>
+$(document).ready(function(){
+  /*****Fixed Menu******/
+  var secondaryNav = $('.cd-secondary-nav'),
+     secondaryNavTopPosition = secondaryNav.offset().top;
+     navbar_height = document.querySelector('.navbar').offsetHeight;
+     
+  $(window).on('scroll', function(){
+      if($(window).scrollTop() > secondaryNavTopPosition + navbar_height ) {
+        secondaryNav.addClass('is-fixed'); 
+        document.body.style.paddingTop = navbar_height + 'px';
+        
+      } else {
+        secondaryNav.removeClass('is-fixed');
+        document.body.style.paddingTop = '0'
+      }
+  }); 
+
+  // Ödemeye Geç butonu → ödeme modali aç
+  $('.payment-btn').on('click', function(e){
+    e.preventDefault();
+    $('#paymentModal').modal('show');
+  });
+
+  // Ödemeyi Tamamla → modalı kapat + başarı mesajı göster
+  $('.btn-confirm-payment').on('click', function(){
+    $('#paymentModal').modal('hide');
+
+    $('#paymentSuccess').addClass('show');
+
+    setTimeout(function(){
+      $('#paymentSuccess').removeClass('show');
+    }, 3000);
+  });
+
+});
+</script>
+
+</body>
+</html>

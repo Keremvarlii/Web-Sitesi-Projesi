@@ -1,0 +1,415 @@
+/*
+Template Name: Cosmetic
+File: Layout CSS
+Author: TemplatesOnWeb
+Author URI: https://www.templateonweb.com/
+Licence: <a href="https://www.templateonweb.com/license">Website Template Licence</a>
+*/
+
+/*********************shop****************/
+#shop{
+  padding-top:40px;
+  padding-bottom:40px; 
+  border-bottom:1px solid #fff3f3;
+}
+
+.shop_1l1 h6 {
+  border-bottom:1px solid #fff3f3;
+  padding-bottom:15px;
+}
+.shop_1l1 {
+  border:1px solid #fff3f3;
+  padding:15px;
+}
+.shop_1l2{
+  margin-top:30px;
+  border:1px solid #fff3f3;
+  padding:15px;
+}
+.shop_1l3{
+  margin-top:30px;
+  border:1px solid #fff3f3;
+  padding:15px; 
+}
+.shop_1l1{
+  margin-top:30px; 
+}
+.shop_1l4{
+  margin-top:30px;
+  border:1px solid #fff3f3;
+  padding:15px;
+}
+
+.shop_1r1r .form-control {
+  display: inline-block;
+  border-radius: 0;
+  border-color: #fff3f3;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------ */
+/*                   ÜRÜN GÖRSEL DÜZENLEMELERİ                  */
+/* ------------------------------------------------------------ */
+
+/* ÜRÜNLERDE GÖRSEL EŞİTLEME + PEMBE ÇERÇEVE */
+/* ÜRÜNLERDE GÖRSEL EŞİTLEME + YEŞİL ÇERÇEVE */
+#shop .feature_2r2l1 img.iw {
+  width: 100%;
+  aspect-ratio: 4 / 5;          /* Dikey ürün görünümü */
+  object-fit: cover;            /* Yamultmaz, kırpar */
+  border: 2px solid #3b8f69;    /* Soft yeşil çerçeve */
+  border-radius: 8px;
+  display: block;
+}
+
+
+/* Wrapperların yüksekliklerini temizleyelim */
+#shop .feature_2r2l1 .grid,
+#shop .feature_2r2l1 figure {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Satırlar arası boşluk */
+.feature_2r2 {
+  margin-bottom: 30px !important; 
+}
+
+/* ------------------------------------------------------------ */
+/*                  Diğer template CSS kodları                  */
+/* ------------------------------------------------------------ */
+
+/* Indicators list style */
+.article-slide .carousel-indicators {
+  width: 90%;
+  position:static;
+  margin-top:10px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.article-slide .carousel-indicators li {
+  border: medium none;
+  border-radius: 0;
+  margin-bottom: 5px;
+  margin-left: 0;
+  margin-right: 5px !important;
+  margin-top: 0;
+  width:30%;
+  height:120px;
+}
+
+.article-slide .carousel-indicators img {
+  border: 3px solid #FFFFFF;
+  float: left;
+  left: 0;
+  width:100%;
+  height:120px;
+}
+
+.article-slide .carousel-indicators .active img {
+  border: 3px solid #C9A654;
+}
+
+.center_detail_2_right_inner h3{
+  margin-top:0;
+} 
+.center_detail_2_right_inner h4{
+  margin-top:10px;
+  color:#C9A654;
+  font-size:20px;
+}
+
+.center_detail_2_right_inner h4 a:hover{
+  color:#C9A654;
+} 
+.center_detail_2_right_inner h5{
+  margin-top:10px;
+  font-size:18px;
+  line-height:1.4em;
+  color:#d77777;
+}
+
+.center_detail_2_right_inner h5 .span_1{
+  margin-right:10px;
+}
+
+.center_detail_2_right_inner h5 a{
+  color:#d77777;
+}
+.center_detail_2_right_inner h5 a:hover{
+  color:#C9A654;
+}
+
+.center_detail_2_right_inner h2{
+  color:#C9A654;
+  margin-top:10px;
+}
+
+.center_detail_2_right_inner p{
+  margin-top:10px;
+}
+
+.center_detail_2_right_inner h6{
+  margin-top:10px;
+  font-size:18px;
+  color:#C9A654;
+  margin-bottom:20px;
+}
+
+.center_detail_2_right_inner .input-group{
+  width:30%;
+  float:left; 
+  margin-right:10px;
+}
+
+.center_detail_2_right_inner .input-group .form-control{
+  border-color:#fff3f3;
+  box-shadow:none;
+}
+
+.center_detail_2_right_inner .input-group .btn{
+  border-color:#fff3f3;
+}
+
+.center_detail_2_right_inner .input-group .btn:hover{
+  background:#fff;
+}
+
+.center_detail_2_right_inner .heading_1{
+  margin-top:26px;
+  font-size:16px;
+}
+
+.center_detail_2_right_inner .heading_1 a{
+  background:#d77777;
+  color:#fff;
+  padding:6px 10px;
+  border-radius:5px;
+}
+
+.center_detail_2_right_inner .heading_1 a:hover{
+  background:#C9A654;
+  color:#fff;
+}
+
+.center_detail_2_right_inner_1{
+  margin-top:10px;
+}
+
+.center_detail_2_right_inner_1 ul li{
+  display:inline-block;
+}
+
+.center_detail_2_right_inner_1 ul li a{
+  margin-left:10px;
+  margin-right:10px;
+}
+
+.center_detail_2_right_inner_1 ul li a:hover{
+  color:#C9A654;
+}
+
+.center_detail_2_right_inner_1 ul li a i{
+  margin-right:5px; 
+  vertical-align:middle;
+  color:#C9A654;
+}
+
+.center_detail_2_right_inner_2 ul li a{
+  background:none;
+}
+
+.center_detail_2_right_inner_2 ul li a:hover{
+  color:#C9A654;
+  background:none;
+  border-color:#fff3f3;
+}
+
+.click{
+  padding:15px;
+  border:1px solid #fff3f3;
+  border-top:none; 
+}
+
+.nav-tabs>li.active>a, 
+.nav-tabs>li.active>a:hover, 
+.nav-tabs>li.active>a:focus{
+  color:#C9A654;
+  font-weight:bold; 
+  border-color:#fff3f3;
+}
+
+.nav-tabs{
+  border-color:#fff3f3;
+}
+
+.click_inner h4{
+  font-weight:bold; 
+}
+
+.click_inner p{
+  color:#666;
+  margin-top:10px; 
+}
+
+.click_inner ul{
+  margin-top:20px;
+  list-style:disc;
+  padding-left:20px; 
+  color:#666;
+}
+
+.click_inner ul li{
+  margin-top:8px;
+}
+
+.click_inner_2_right{
+  border:1px solid #fff3f3;
+  padding:20px; 
+}
+
+.click_inner_2_right h4{
+  font-size:16px;
+}
+
+.click_inner_2_right h5{
+  font-size:18px;
+  margin-top:15px;
+  color:#666;
+}
+
+.click_inner_2_right h5 span{
+  color:#d77777;
+  font-weight:bold;
+}
+
+.click_inner_3{
+  margin-top:25px; 
+}
+
+.click_inner_3 h4{
+  font-weight:bold;
+}
+
+.click_inner_3 p{
+  margin-top:5px; 
+}
+
+.click_inner_3 h5{
+  margin-top:25px; 
+  font-size:18px;
+}
+
+.click_inner_3 .form-control{
+  margin-top:10px; 
+  border-radius:0;
+  font-size:18px;
+  border-color:#fff3f3;
+  box-shadow:none;
+  height:40px;
+}
+
+.click_inner_3 .para_1{
+  margin-top:25px; 
+}
+
+.click_inner_3 h3{
+  color:#C9A654;
+  margin-top:10px;
+}
+
+.click_inner_3 .form_1{
+  height:150px;
+}
+
+.sub_h1 .input-group .form-control{
+  height: 52.5px;
+}
+
+.sub_h1 .input-group .btn{
+  padding: 12.5px 30px;
+}
+
+/*********************shop_end****************/
+
+@media screen and (max-width : 767px){
+  article-slide .carousel-indicators li{
+    width:29%; 
+  }
+  .center_detail_2_right_inner .input-group {
+    width: 50%;
+    float: none;
+  }
+  .click_inner ul {
+    list-style: none;
+    padding-left:0;
+    text-align:left;
+  }
+  .click_inner p {
+    text-align:left;
+  }
+  #shop{
+    text-align:center; 
+  }
+  .shop_1rm {
+    margin-top:20px; 
+  }
+  .shop_1r1r {
+    margin-top:10px; 
+  }
+  .center_detail_2_right_inner {
+    text-align:left; 
+  }
+  .center_detail_2_right_inner_1{
+    text-align:left; 
+  }
+}
+
+@media (min-width:768px) and (max-width:991px) {
+  article-slide .carousel-indicators li{
+    width:29%; 
+  }
+}
+
+@media (min-width:992px) and (max-width:1200px) {
+}
+
+@media (min-width:1201px) and (max-width:1240px) {
+}
+
+/* Ürün görselleri eşit boyut */
+.product-card img.iw {
+    width: 100%;
+    height: 320px;          /* Tüm resimler aynı yükseklikte */
+    object-fit: cover;      /* Görseli kırpar ama bozulma olmaz */
+    border-radius: 8px;
+    border: 2px solid #76a87b; /* Yeşil çerçeve istersen */
+}
+
+.product-card {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.product-info {
+    padding: 10px 5px;
+    background: #f6fff7;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 15px;
+    color: #4b7c4f;
+    font-weight: bold;
+}
